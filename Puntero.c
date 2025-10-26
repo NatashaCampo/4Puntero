@@ -1,16 +1,14 @@
 #include <stdio.h>
-int main(){
-    int valor=0;
-printf("Ingrese un valor: ");
-scanf("%d",&valor);
 
-//PUNTEROS
-int *p=&valor;
-int **q=&p;
+int main() {
+    int a = 10, b = 20, c = 30;
+    int* vec[] = { &a, &b, &c };
+    int i;
 
-printf("El valor es: %d\n",*p);
-printf("La memoria es: %p\n",p);
-printf("El valor es: %d\n",**q);
-printf("La memoria es: %p\n",q);
-return 0;
+    for (i = 0; i < 3; i++) {
+        printf("Valor: %d, Dirección: %p\n", *vec[i], vec[i]);
+    }
+
+    return 0;
 }
+

@@ -1,40 +1,54 @@
-// Puntero.cpp
-// Suma dos valores usando punteros y punteros dobles (doble guardado de punteros)
 #include <iostream>
+using namespace std;
 
 int main() {
-    int a = 12;
-    int b = 8;
-    int suma = 0;
+    int a = 12, b = 8, suma = 0;
 
-    int *pa = &a;
-    int *pb = &b;
-    int *ps = &suma;
+    // Punteros simples
+    int* pa = &a;
+    int* pb = &b;
+    int* ps = &suma;
 
-    int **ppa = &pa;
-    int **ppb = &pb;
-    int **pps = &ps;
+    // Punteros dobles
+    int** ppa = &pa;
+    int** ppb = &pb;
+    int** pps = &ps;
 
-    // Suma usando punteros simples
+    // Suma usando punteros simples y dobles
     *ps = *pa + *pb;
-
-    // Suma usando punteros dobles (desreferenciando dos veces)
     **pps = **ppa + **ppb;
 
-    std::cout << "Valores y direcciones:\n";
-    std::cout << "a = " << a << "    (direccion de a: " << static_cast<const void*>(pa) << ")\n";
-    std::cout << "b = " << b << "    (direccion de b: " << static_cast<const void*>(pb) << ")\n";
-    std::cout << "suma = " << suma << " (direccion de suma: " << static_cast<const void*>(ps) << ")\n\n";
+    cout << "=== VALORES ===\n";
+    cout << "a = " << a << ", b = " << b << ", suma = " << suma << "\n\n";
 
-    std::cout << "Punteros (valor = direccion a la que apuntan) y donde se guardan (direccion del puntero):\n";
-    std::cout << "pa = " << static_cast<const void*>(pa) << "  (guardado en: " << static_cast<const void*>(&pa) << ")\n";
-    std::cout << "pb = " << static_cast<const void*>(pb) << "  (guardado en: " << static_cast<const void*>(&pb) << ")\n";
-    std::cout << "ps = " << static_cast<const void*>(ps) << "  (guardado en: " << static_cast<const void*>(&ps) << ")\n\n";
+    cout << "--- Punteros simples ---\n";
 
-    std::cout << "Punteros dobles (valor = direccion del puntero) y donde se guardan:\n";
-    std::cout << "ppa = " << static_cast<const void*>(ppa) << "  (apunta a pa en: " << static_cast<const void*>(&pa) << ")\n";
-    std::cout << "ppb = " << static_cast<const void*>(ppb) << "  (apunta a pb en: " << static_cast<const void*>(&pb) << ")\n";
-    std::cout << "pps = " << static_cast<const void*>(pps) << "  (apunta a ps en: " << static_cast<const void*>(&ps) << ")\n";
+    // Simulación de for-each: recorremos memoria de punteros manualmente con puntero a puntero
+    int* punterosSimplesInicio = pa;
+    int* punterosSimples[3] = { pa, pb, ps };
+    int** it = punterosSimples;
+
+    // "for each" manual usando punteros, sin arreglos de biblioteca
+    while (it < punterosSimples + 3) {
+        int* ptr = *it;
+        cout << "Valor apuntado: " << *ptr
+             << " | Dirección apuntada: " << ptr
+             << " | Dirección del puntero: " << it << "\n";
+        ++it;
+    }
+
+    cout << "\n--- Punteros dobles ---\n";
+
+    int** punterosDobles[3] = { ppa, ppb, pps };
+    int*** jt = punterosDobles;
+
+    while (jt < punterosDobles + 3) {
+        int** ptr2 = *jt;
+        cout << "Apunta al puntero: " << *ptr2
+             << " | Valor final: " << **ptr2
+             << " | Dirección del doble puntero: " << jt << "\n";
+        ++jt;
+    }
 
     return 0;
 }
